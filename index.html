@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renjani Games — by Oscar Gabriel Mandala</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" id="bg"></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="liquid" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="1" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<header class="hud">
+  <a class="chip glass" href="#profile" id="chip"></a>
+  <a class="logo glass" href="#top">RENJANI <em>GAMES</em></a>
+</header>
+<nav id="menu" class="dock glass liquid">
+  <a href="#top"><span data-icon="home"></span>Lobby</a><a href="#library"><span data-icon="pad"></span>Game</a><a href="#profile"><span data-icon="user"></span>Profil</a><a href="#contact"><span data-icon="chat"></span>Kontak</a>
+</nav>
+<main>
+<div id="msg" role="status"></div>
+<div id="home">
+  <section class="hero" id="top">
+    <div class="title">
+      <h1>RENJANI<span>GAMES</span></h1>
+      <p>by Oscar Gabriel Mandala</p>
+      <p id="count"></p>
+      <div class="quick">
+        <a class="mode m1" href="#join"><span data-icon="users"></span><b>Mabar</b><small>Pakai team code</small></a>
+        <button class="mode m2" id="bDraw"><span data-icon="pen"></span><b>Gambar &amp; Tebak</b><small>2-8 pemain</small></button>
+        <button class="mode m3" id="bRandom"><span data-icon="dice"></span><b>Game Acak</b><small>Langsung main</small></button>
+      </div>
+    </div>
+    <div class="glass liquid join" id="join">
+      <h2><span data-icon="users"></span> Ruang Mabar</h2>
+      <input id="code" placeholder="Team code (kosong = acak)" maxlength="12">
+      <input id="pass" type="password" placeholder="Password room (opsional)" maxlength="30">
+      <div class="row"><button class="p" id="bHost">BUAT ROOM</button><button class="y" id="bJoin">GABUNG</button></div>
+    </div>
+  </section>
+  <section id="library">
+    <h2><span data-icon="pad"></span> Pilih Game</h2>
+    <div class="row filters"><button data-f="all" class="p">Semua</button><button data-f="tebak">Tebak &amp; Gambar</button><button data-f="vs">Duel &amp; giliran</button><button data-f="sc">Adu skor</button><input id="search" placeholder="Cari game..."></div>
+    <div class="games" id="list"></div>
+  </section>
+  <section id="profile" class="glass">
+    <h2><span data-icon="user"></span> Profil Lu</h2>
+    <div class="row">
+      <div id="preview" class="avatar xl"></div>
+      <div class="grow">
+        <input id="name" placeholder="Nama lu" maxlength="14">
+        <label class="filebtn"><span data-icon="upload"></span> Upload foto<input id="photo" type="file" accept="image/*"></label>
+        <button id="delPhoto">Hapus foto</button>
+      </div>
+    </div>
+  </section>
+  <footer id="contact" class="glass">
+    <h2><span data-icon="chat"></span> Kontak Creator</h2>
+    <div class="socials">
+      <a href="https://www.instagram.com/for_everiel10" target="_blank" rel="noopener"><span data-icon="camera"></span> Instagram @for_everiel10</a>
+      <a href="https://www.tiktok.com/@for_everiel10" target="_blank" rel="noopener"><span data-icon="music"></span> TikTok @for_everiel10</a>
+      <button id="discord"><span data-icon="chat"></span> Discord gabrielhndsm</button>
+    </div>
+    <small>&copy; Renjani Games by Oscar Gabriel Mandala. Ikon: Font Awesome Free (CC BY 4.0) dan game-icons.net (CC BY 3.0).</small>
+  </footer>
+</div>
+<div id="room" class="hide">
+  <aside>
+    <div class="glass" id="info"></div>
+    <div class="glass" id="players"></div>
+    <button id="bLeave" class="full"><span data-icon="exit"></span> Keluar room</button>
+  </aside>
+  <div>
+    <div id="lobby"></div>
+    <div id="stage" class="glass hide">
+      <div class="row"><h2 id="title" class="grow"></h2><button id="bAgain">Ulang</button><button id="bBack">Menu</button></div>
+      <div id="area"></div>
+      <div id="scores"></div>
+    </div>
+  </div>
+</div>
+</main>
+<dialog id="dlg" class="glass"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="icons.js"></script>
+<script src="games.js"></script>
+<script src="boards.js"></script>
+<script src="draw.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
